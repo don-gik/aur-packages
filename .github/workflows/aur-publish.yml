@@ -1,0 +1,39 @@
+name: Update AUR Package
+
+on:
+  schedule:
+    - cron: '0 15 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-aur:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:base-devel
+    steps:
+      - name: Install dependencies
+        run: pacman -Sy --noconfirm --needed git pacman-contrib
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Update PKGBUILD
+        run: bash ./update.sh
+
+      - name: Detect AUR SSH key
+        run: echo "HAS_AUR_KEY=${{ secrets.AUR_SSH_PRIVATE_KEY != '' }}" >> "$GITHUB_ENV"
+
+      - name: Publish to AUR
+        if: env.HAS_AUR_KEY == 'true'
+        uses: KSXGitHub/github-actions-deploy-aur@v4.2.0
+        with:
+          pkgname: openmeters-bin
+          pkgbuild: ./PKGBUILD
+          assets: .SRCINFO
+          commit_username: ${{ github.actor }}
+          commit_email: ${{ github.actor }}@users.noreply.github.com
+          ssh_private_key: ${{ secrets.AUR_SSH_PRIVATE_KEY }}
+          commit_message: Update PKGBUILD

@@ -1,0 +1,14 @@
+pkgbase = openmeters-bin
+	pkgdesc = OpenMeters binary release
+	pkgver = 1.17.1
+	pkgrel = 1
+	url = https://github.com/httpsworldview/openmeters
+	arch = x86_64
+	license = GPL-3.0-or-later
+	depends = curl
+	provides = openmeters
+	conflicts = openmeters
+	source = openmeters-1.17.1.tar.gz::https://github.com/httpsworldview/openmeters/releases/download/v1.17.1/openmeters-1.17.1-x86_64-linux-gnu.tar.xz
+	sha256sums = 82b6e7c1ec0bc67b23ec4d869827aeea7dc55755c0b579ac631c6b60171327f8
+
+pkgname = openmeters-bin
